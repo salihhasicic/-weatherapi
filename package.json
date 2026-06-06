@@ -1,0 +1,15 @@
+{
+  "name": "weather-platform",
+  "version": "1.0.0",
+  "description": "A lightweight weather platform powered by OpenWeather.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "weather",
+    "openweather",
+    "javascript"
+  ],
+  "license": "MIT"
+}

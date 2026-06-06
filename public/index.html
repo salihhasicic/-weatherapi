@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Skyline Weather</title>
+    <meta
+      name="description"
+      content="A modern JavaScript weather platform powered by OpenWeather."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">OpenWeather + JavaScript</p>
+          <h1>Weather with a little more atmosphere.</h1>
+          <p class="hero-text">
+            Search any city or use your current location to see live conditions,
+            temperature trends, wind, humidity, and daylight timing.
+          </p>
+        </div>
+
+        <div class="hero-panel">
+          <form class="api-key-panel" id="api-key-form">
+            <div class="api-key-copy">
+              <label class="search-label" for="api-key-input">Your OpenWeather API key</label>
+              <p class="api-key-hint">
+                Every visitor uses their own key. It is stored only in this browser.
+              </p>
+            </div>
+
+            <div class="search-row api-key-row">
+              <input
+                id="api-key-input"
+                name="apiKey"
+                type="password"
+                placeholder="Paste your OpenWeather API key"
+                autocomplete="off"
+                spellcheck="false"
+                required
+              />
+              <button type="submit">Save key</button>
+            </div>
+
+            <div class="controls-row api-key-actions">
+              <p class="api-key-status" id="api-key-status">No API key saved yet.</p>
+              <button type="button" class="secondary-button" id="clear-key-button">
+                Remove key
+              </button>
+            </div>
+          </form>
+
+          <form class="search-panel" id="search-form">
+            <label class="search-label" for="location-input">Find a city</label>
+            <div class="search-row">
+              <input
+                id="location-input"
+                name="location"
+                type="text"
+                placeholder="Zurich, New York, Tokyo..."
+                autocomplete="off"
+                required
+              />
+              <button type="submit">Search</button>
+            </div>
+
+            <div class="controls-row">
+              <button type="button" class="secondary-button" id="geo-button">
+                Use my location
+              </button>
+
+              <label class="toggle">
+                <span>Units</span>
+                <select id="units-select" aria-label="Choose units">
+                  <option value="metric">Celsius</option>
+                  <option value="imperial">Fahrenheit</option>
+                </select>
+              </label>
+            </div>
+          </form>
+
+          <div class="status" id="status" aria-live="polite">
+            Enter a city to get started.
+          </div>
+
+          <div class="suggestions" id="suggestions" hidden></div>
+        </div>
+      </header>
+
+      <main class="dashboard" id="weather-dashboard" hidden>
+        <section class="current-card">
+          <div class="current-heading">
+            <div>
+              <p class="section-label">Current weather</p>
+              <h2 id="location-name">City name</h2>
+              <p id="weather-summary">Condition summary</p>
+            </div>
+            <div class="weather-icon" id="weather-icon" aria-hidden="true"></div>
+          </div>
+
+          <div class="temp-row">
+            <div class="temperature">
+              <span id="temperature-value">--</span>
+              <span id="temperature-unit">°C</span>
+            </div>
+            <div class="temperature-meta">
+              <p>Feels like <strong id="feels-like">--</strong></p>
+              <p>Updated <strong id="updated-at">--</strong></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="details-grid">
+          <article class="detail-card">
+            <p class="section-label">Humidity</p>
+            <strong id="humidity-value">--</strong>
+            <span>Indoor comfort context</span>
+          </article>
+
+          <article class="detail-card">
+            <p class="section-label">Wind</p>
+            <strong id="wind-value">--</strong>
+            <span>Steady surface wind</span>
+          </article>
+
+          <article class="detail-card">
+            <p class="section-label">Pressure</p>
+            <strong id="pressure-value">--</strong>
+            <span>Atmospheric baseline</span>
+          </article>
+
+          <article class="detail-card">
+            <p class="section-label">Visibility</p>
+            <strong id="visibility-value">--</strong>
+            <span>How far you can see</span>
+          </article>
+
+          <article class="detail-card">
+            <p class="section-label">Sunrise</p>
+            <strong id="sunrise-value">--</strong>
+            <span>Local daylight start</span>
+          </article>
+
+          <article class="detail-card">
+            <p class="section-label">Sunset</p>
+            <strong id="sunset-value">--</strong>
+            <span>Local daylight end</span>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
