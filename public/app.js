@@ -111,13 +111,16 @@ async function searchByCity(query) {
   hideSuggestions();
 
   try {
-    const response = await fetch(`/api/geocode?q=${encodeURIComponent(query)}`, {
-      headers: createApiKeyHeaders()
-    });
-    const results = await response.json();
+    const requestUrl = new URL("https://api.openweathermap.org/geo/1.0/direct");
+    requestUrl.searchParams.set("q", query);
+    requestUrl.searchParams.set("limit", "5");
+    requestUrl.searchParams.set("appid", state.apiKey);
+
+    const { response, data } = await fetchJson(requestUrl);
+    const results = Array.isArray(data) ? data : [];
 
     if (!response.ok) {
-      throw new Error(results.error || "Location lookup failed.");
+      throw new Error(data.message || "Location lookup failed.");
     }
 
     if (!results.length) {
@@ -142,16 +145,16 @@ async function fetchWeather(lat, lon, locationLabel) {
   setStatus(`Loading weather for ${locationLabel}...`);
 
   try {
-    const response = await fetch(
-      `/api/weather?lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}&units=${encodeURIComponent(state.units)}`,
-      {
-        headers: createApiKeyHeaders()
-      }
-    );
-    const weather = await response.json();
+    const requestUrl = new URL("https://api.openweathermap.org/data/2.5/weather");
+    requestUrl.searchParams.set("lat", String(lat));
+    requestUrl.searchParams.set("lon", String(lon));
+    requestUrl.searchParams.set("units", state.units);
+    requestUrl.searchParams.set("appid", state.apiKey);
+
+    const { response, data: weather } = await fetchJson(requestUrl);
 
     if (!response.ok) {
-      throw new Error(weather.error || "Weather request failed.");
+      throw new Error(weather.message || "Weather request failed.");
     }
 
     renderWeather(weather, locationLabel);
@@ -243,10 +246,20 @@ function ensureApiKey() {
   return false;
 }
 
-function createApiKeyHeaders() {
-  return {
-    "x-openweather-key": state.apiKey
-  };
+async function fetchJson(url) {
+  const response = await fetch(url);
+
+  let data;
+
+  try {
+    data = await response.json();
+  } catch (error) {
+    data = {
+      message: "OpenWeather returned an unexpected response."
+    };
+  }
+
+  return { response, data };
 }
 
 function persistApiKey(value) {

@@ -8,6 +8,7 @@ A lightweight weather platform built with JavaScript and the OpenWeather API.
 - Use your browser location for instant local weather
 - Switch between Celsius and Fahrenheit
 - Let every visitor use their own OpenWeather API key
+- Runs as a static site on Netlify without custom backend routes
 
 ## Run it locally
 
@@ -27,13 +28,15 @@ npm start
 3. Open `http://127.0.0.1:3000`
 4. Paste your own OpenWeather API key into the form in the browser and save it
 
-## API endpoints in this project
+## Deploy on Netlify
 
-- `GET /api/geocode?q=city`
-- `GET /api/weather?lat=47.3769&lon=8.5417&units=metric`
+Netlify can publish this project as a static site. The included [netlify.toml](/Users/salihhasicic/-weatherapi/netlify.toml:1) already points the publish directory to `public`.
 
-Both endpoints expect the browser to send the visitor's key in the `x-openweather-key` header.
+After deploy, each visitor enters their own OpenWeather API key in the browser. The frontend then calls OpenWeather directly:
 
-The weather endpoint forwards the request to the OpenWeather route you shared:
+- `https://api.openweathermap.org/geo/1.0/direct`
+- `https://api.openweathermap.org/data/2.5/weather`
 
-`https://api.openweathermap.org/data/2.5/weather?lat={lat}&lon={lon}&appid={API key}`
+## Local server
+
+`server.js` is only for local static hosting with `npm start`. Netlify does not use it.
